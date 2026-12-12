@@ -136,7 +136,10 @@ const dayOptions = Array.from(
   .input {
     display: block;
     width: 100%;
-    min-height: 44px;
+    /* A fixed height keeps the date input and the select the same size:
+       Safari pads its date fields internally, so min-height alone lets
+       the date input grow taller than the select. */
+    height: 48px;
     border: 2px solid var(--color-dark-purple);
     border-radius: 0;
     padding: 8px 10px;
