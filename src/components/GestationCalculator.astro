@@ -4,7 +4,7 @@ import SectionTitle from './SectionTitle.astro'
 
 const MIN_DAYS = 145
 const MAX_DAYS = 155
-const DEFAULT_DAYS = 150
+const DEFAULT_DAYS = 147
 const dayOptions = Array.from(
   { length: MAX_DAYS - MIN_DAYS + 1 },
   (_, i) => MIN_DAYS + i
@@ -51,6 +51,11 @@ const dayOptions = Array.from(
       <span class="result-label" data-result-label>Kids due</span>
       <output class="result-date" data-result>Pick a date</output>
     </div>
+
+    <p class="note">
+      147 days is the average gestation length for our Nigerian Dwarf herd.
+      Standard breed goats average around 150 days.
+    </p>
   </form>
 </SectionContainer>
 
@@ -161,6 +166,13 @@ const dayOptions = Array.from(
     font-size: 1.6em;
     font-weight: 700;
     overflow-wrap: anywhere;
+  }
+
+  .note {
+    margin: -12px 0 0;
+    font-size: 0.8em;
+    text-align: center;
+    opacity: 0.85;
   }
 
   @media (min-width: 600px) {
