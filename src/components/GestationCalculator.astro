@@ -156,7 +156,12 @@ const dayOptions = Array.from(
     -webkit-appearance: none;
     appearance: none;
     min-width: 0;
+    /* Safari pins the date value to the top of the content box, so
+       center it with a line-height that fills the box (48px height
+       minus the 2px borders) instead of vertical padding. */
+    padding-block: 0;
     padding-right: 40px;
+    line-height: 44px;
     text-align: left;
     background: white
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c2851' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='1'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")
@@ -261,6 +266,17 @@ const dayOptions = Array.from(
             ? shiftDate(dateInput.value, fromBreeding ? days : -days)
             : null
           result.textContent = shifted ?? 'Pick a date'
+        }
+
+        // Default to today. Set here rather than in the markup because the
+        // page is built ahead of time, and use the visitor's local date.
+        if (!dateInput.value) {
+          const now = new Date()
+          dateInput.value = [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, '0'),
+            String(now.getDate()).padStart(2, '0'),
+          ].join('-')
         }
 
         form.addEventListener('input', update)
